@@ -1,0 +1,134 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Stage {
+  SAVED
+  APPLIED
+  OA
+  SCREEN
+  TECH
+  HM
+  OFFER
+  REJECT
+  WITHDRAWN
+  ACCEPTED
+}
+
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  password     String
+  name         String?
+  createdAt    DateTime      @default(now())
+  applications Application[]
+  contacts     Contact[]
+}
+
+model Company {
+  id       String        @id @default(cuid())
+  name     String        @unique
+  website  String?
+  location String?
+  notes    String?
+  roles    Application[]
+  contacts Contact[]
+}
+
+model Contact {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyId String?
+  company   Company? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  name      String
+  email     String?
+  phone     String?
+  title     String?
+  notes     String?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Application {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyId   String?
+  company     Company? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  roleTitle   String
+  location    String?
+  source      String?
+  url         String?
+  salaryNote  String?
+  stage       Stage    @default(SAVED)
+  statusNote  String?
+  jdText      String?
+  skills      String[] @default([])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tasks       Task[]
+  docs        Document[]
+  notes       Note[]
+  stageHistory ApplicationStageHistory[]
+
+  @@index([userId])
+  @@index([companyId])
+  @@index([stage])
+  @@index([createdAt])
+}
+
+model Task {
+  id            String      @id @default(cuid())
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  title         String
+  description   String?
+  dueAt         DateTime
+  done          Boolean     @default(false)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([applicationId])
+  @@index([dueAt])
+}
+
+model Document {
+  id            String      @id @default(cuid())
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  kind          String
+  filename      String
+  url           String
+  createdAt     DateTime    @default(now())
+
+  @@index([applicationId])
+}
+
+model Note {
+  id            String      @id @default(cuid())
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  content       String
+  createdAt     DateTime    @default(now())
+
+  @@index([applicationId])
+}
+
+model ApplicationStageHistory {
+  id            String      @id @default(cuid())
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  stage         Stage
+  enteredAt     DateTime    @default(now())
+
+  @@index([applicationId, stage])
+  @@index([enteredAt])
+}
