@@ -1,0 +1,25 @@
+
+AI-Recruitment-Workflow-Talent-Intelligence/
+├── README.md
+├── .gitignore
+├── docker-compose.yml
+├── docs/
+├── images/
+├── main.py
+└── apps/
+    ├── api/
+    │   ├── Dockerfile
+    │   ├── package.json
+    │   ├── tsconfig.json
+    │   ├── nest-cli.json
+    │   ├── prisma/
+    │   └── src/
+    ├── nlp/
+    │   ├── Dockerfile
+    │   ├── app.py
+    │   └── requirements.txt
+    └── web/
+        ├── Dockerfile
+        ├── package.json
+        ├── app/
+        └── lib/
