@@ -1,0 +1,136 @@
+# Job Application Tracker Portal
+
+A full-stack job application management platform designed to help students and job seekers organize applications, track recruitment progress, manage interview tasks, and improve job-search productivity.
+
+## Project Overview
+
+The Job Application Tracker Portal provides a centralized platform for managing the complete job application lifecycle.
+
+Users can track job opportunities, update application stages, schedule follow-ups, store resumes and cover letters, manage recruiter contacts, and analyze their job-search performance.
+
+## Key Features
+
+- User registration and JWT authentication
+- Job application management
+- Kanban-style recruitment pipeline
+- Application search and filtering
+- Task and follow-up reminders
+- Recruiter contact management
+- Resume and cover-letter storage
+- Notes for interviews and discussions
+- CSV and JSON bulk import
+- Job description keyword extraction
+- Resume keyword matching support
+- Weekly application analytics
+- Response rate and offer rate reporting
+- ICS calendar reminders
+- PWA support
+- S3-compatible document storage
+- Automated API and frontend tests
+- Docker-based infrastructure
+
+## Technology Stack
+
+### Frontend
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Recharts
+
+### Backend
+- NestJS
+- Node.js
+- Prisma ORM
+- PostgreSQL
+- JWT Authentication
+- bcrypt
+
+### Automation and NLP
+- Python
+- FastAPI
+- Redis
+- BullMQ
+- ICS calendar generation
+
+### Infrastructure
+- MinIO
+- Docker
+- Docker Compose
+- Jest
+- Supertest
+- Playwright
+
+## Project Architecture
+
+The application follows a modular architecture:
+
+Frontend → Backend API → Database
+
+The backend also communicates with Redis for background jobs, MinIO for document storage, and an optional FastAPI service for keyword extraction.
+
+## Main Modules
+
+1. Authentication
+2. Applications
+3. Tasks and Reminders
+4. Contacts
+5. Documents
+6. Notes
+7. CSV and JSON Import
+8. Keyword Extraction
+9. Reports and Analytics
+10. Storage and Infrastructure
+
+## Real-World Applications
+
+- Student placement management
+- Internship tracking
+- Off-campus job application management
+- Recruitment workflow management
+- Bootcamp placement tracking
+- Lightweight recruiter CRM
+
+## Project Facts
+
+### Market Growth
+Career platforms and ATS tools are widely used. Personal trackers complement them by improving candidate organization and interview readiness.
+
+### Cost Savings
+Centralized tracking reduces repetitive manual work, forgotten follow-ups, and missed deadlines.
+
+### Infrastructure Longevity
+The modular architecture supports future integrations such as email synchronization, calendar webhooks, and browser extensions.
+
+### Industry Relevance
+The project demonstrates recruitment pipeline management, task automation, document management, NLP-based keyword extraction, and analytics.
+
+## Security
+
+- Password hashing
+- JWT authentication
+- Input validation
+- API rate limiting
+- User-level access checks
+- File upload restrictions
+- Private object storage
+- Temporary signed download URLs
+
+## Project Status
+
+Student portfolio project with a modular full-stack architecture.
+
+Features should be considered complete only after their implementation and tests have been successfully verified.
+
+## Future Enhancements
+
+- Email integration
+- Calendar synchronization
+- Chrome extension
+- Advanced resume matching
+- AI-assisted interview preparation
+- Advanced recruitment analytics
+
+## Author
+
+Developed as an industry-oriented student portfolio project.
