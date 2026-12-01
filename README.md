@@ -116,6 +116,25 @@ AI-Recruitment-Workflow-Talent-Intelligence/
 ├── .gitignore
 └── README.md
 
+
+## Project Screenshots
+
+### 1. Recruitment Dashboard
+![Recruitment Dashboard](IMG_20261201_195528.jpg)
+
+### 2. Application Workflow
+![Application Workflow](IMG_20261201_195542.jpg)
+
+### 3. Talent Intelligence
+![Talent Intelligence](IMG_20261201_195556.jpg)
+
+### 4. Recruitment Analytics
+![Recruitment Analytics](IMG_20261201_195608.jpg)
+
+### 5. Project Output
+![Project Output](IMG_20261201_200527.jpg)
+
+
 Installation & Execution
 
 Prerequisites
