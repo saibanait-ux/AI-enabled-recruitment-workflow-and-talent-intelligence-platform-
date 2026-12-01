@@ -1,0 +1,144 @@
+Job-Application-Tracker-Portal/
+│
+├── README.md
+├── .gitignore
+├── docker-compose.yml
+│
+├── docs/
+│   ├── architecture.md
+│   └── project-facts.md
+│
+├── apps/
+│   │
+│   ├── api/
+│   │   ├── package.json
+│   │   ├── .env.example
+│   │   ├── Dockerfile
+│   │   │
+│   │   ├── prisma/
+│   │   │   └── schema.prisma
+│   │   │
+│   │   ├── src/
+│   │   │   ├── main.ts
+│   │   │   ├── app.module.ts
+│   │   │   │
+│   │   │   ├── prisma/
+│   │   │   │   ├── prisma.module.ts
+│   │   │   │   └── prisma.service.ts
+│   │   │   │
+│   │   │   ├── auth/
+│   │   │   │   ├── auth.module.ts
+│   │   │   │   ├── auth.controller.ts
+│   │   │   │   ├── auth.service.ts
+│   │   │   │   ├── jwt.strategy.ts
+│   │   │   │   ├── jwt.guard.ts
+│   │   │   │   └── dto/
+│   │   │   │       ├── register.dto.ts
+│   │   │   │       └── login.dto.ts
+│   │   │   │
+│   │   │   ├── applications/
+│   │   │   │   ├── applications.module.ts
+│   │   │   │   ├── applications.controller.ts
+│   │   │   │   ├── applications.service.ts
+│   │   │   │   └── dto/
+│   │   │   │       ├── create-application.dto.ts
+│   │   │   │       └── update-application.dto.ts
+│   │   │   │
+│   │   │   ├── tasks/
+│   │   │   │   ├── tasks.module.ts
+│   │   │   │   ├── tasks.controller.ts
+│   │   │   │   ├── tasks.service.ts
+│   │   │   │   └── dto/
+│   │   │   │       ├── create-task.dto.ts
+│   │   │   │       └── update-task.dto.ts
+│   │   │   │
+│   │   │   ├── contacts/
+│   │   │   │   ├── contacts.module.ts
+│   │   │   │   ├── contacts.controller.ts
+│   │   │   │   └── contacts.service.ts
+│   │   │   │
+│   │   │   ├── documents/
+│   │   │   │   ├── documents.module.ts
+│   │   │   │   ├── documents.controller.ts
+│   │   │   │   └── documents.service.ts
+│   │   │   │
+│   │   │   ├── notes/
+│   │   │   │   ├── notes.module.ts
+│   │   │   │   ├── notes.controller.ts
+│   │   │   │   └── notes.service.ts
+│   │   │   │
+│   │   │   ├── reports/
+│   │   │   │   ├── reports.module.ts
+│   │   │   │   ├── reports.controller.ts
+│   │   │   │   └── reports.service.ts
+│   │   │   │
+│   │   │   ├── import/
+│   │   │   │   ├── import.module.ts
+│   │   │   │   ├── import.controller.ts
+│   │   │   │   └── import.service.ts
+│   │   │   │
+│   │   │   ├── storage/
+│   │   │   │   ├── storage.module.ts
+│   │   │   │   └── storage.service.ts
+│   │   │   │
+│   │   │   ├── queue/
+│   │   │   │   └── reminder.queue.ts
+│   │   │   │
+│   │   │   └── worker/
+│   │   │       └── reminder.worker.ts
+│   │   │
+│   │   └── test/
+│   │       └── app.e2e-spec.ts
+│   │
+│   ├── web/
+│   │   ├── package.json
+│   │   ├── Dockerfile
+│   │   │
+│   │   ├── app/
+│   │   │   ├── layout.tsx
+│   │   │   ├── page.tsx
+│   │   │   ├── globals.css
+│   │   │   │
+│   │   │   ├── login/
+│   │   │   │   └── page.tsx
+│   │   │   │
+│   │   │   ├── register/
+│   │   │   │   └── page.tsx
+│   │   │   │
+│   │   │   ├── dashboard/
+│   │   │   │   └── page.tsx
+│   │   │   │
+│   │   │   └── reports/
+│   │   │       └── page.tsx
+│   │   │
+│   │   ├── components/
+│   │   │   ├── Navbar.tsx
+│   │   │   ├── ApplicationBoard.tsx
+│   │   │   ├── ApplicationCard.tsx
+│   │   │   ├── ApplicationForm.tsx
+│   │   │   ├── TaskList.tsx
+│   │   │   └── ReportCharts.tsx
+│   │   │
+│   │   ├── lib/
+│   │   │   └── api.ts
+│   │   │
+│   │   ├── public/
+│   │   │   ├── manifest.webmanifest
+│   │   │   ├── sw.js
+│   │   │   └── icons/
+│   │   │       ├── icon-192.png
+│   │   │       └── icon-512.png
+│   │   │
+│   │   └── tests/
+│   │       └── dashboard.spec.ts
+│   │
+│   └── nlp/
+│       ├── app.py
+│       ├── requirements.txt
+│       └── Dockerfile
+│
+└── images/
+    ├── dashboard.png
+    ├── application-board.png
+    ├── reports.png
+    └── project-output.png
